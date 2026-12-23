@@ -37,21 +37,21 @@ Every preview below uses fictional sample items with generic monograms and an em
 ## Key features
 
 - **Subscriptions, variable bills, and custom kinds:** Track fixed subscriptions, approximate monthly bills (utilities, telecoms, bank packages, insurance), and user-defined categories such as birthdays or vehicle maintenance. Custom categories allow optional fields and zero-cost reminders that stay out of spending totals.
-- **Payment tracking, history, and receipts:** Mark an upcoming charge as paid ahead of schedule, log a missed previous cycle in the same step, and keep per-entry history with actual payment dates, amounts, notes, and PDF or image receipt attachments saved through Android MediaStore. Paid dates clear from the Calendar, and deleting a logged payment restores the previous due date.
+- **Payment tracking, history, and receipts:** Mark an upcoming charge as paid ahead of schedule, log a missed previous cycle in the same step, and keep per-entry history with actual payment dates, amounts, notes, and PDF or image receipt attachments, copied in the background through Android MediaStore so large files do not block the interface. History updates run in a single database transaction. Paid dates clear from the Calendar, and deleting a logged payment restores the previous due date.
 - **Overview, comparative chart, and calendar:** Swipe through upcoming charges on the hero card, filter by category across both Overview and Calendar, sort by date, name, or price, group multiple plans under the same service, and inspect a non-cumulative monthly cost comparison across all priced items.
 - **Multi-currency and bank exchange rates:** Track items in EUR, USD, and RSD with daily exchange rates, selectable National Bank of Serbia (NBS) and 10 Serbian bank rate profiles, automatic conversion when switching currencies in the editor, and manual rate overrides.
-- **234-service catalog and A–Z index:** Browse 234 built-in services (global platforms plus Serbian regional utilities, district heating, water providers, ISPs, 19 banks, insurers, fuel and toll providers, and retail chains) with a quick A–Z index rail, or add custom items with a `#RRGGBB` and 2D HSV color picker.
+- **247-service catalog with diacritic-insensitive search and A–Z index:** Browse 247 built-in services (global platforms plus Serbian regional utilities, district heating, water providers, ISPs, 19 banks, insurers, fuel and toll providers, and retail chains) with a quick A–Z index rail and search that finds Serbian names typed without diacritics, or add custom items with a `#RRGGBB` and 2D HSV color picker.
 - **Local and quick reminders:** Set default or per-item lead times (from exact time up to 30 days ahead) and create standalone quick reminders with one-time, daily, yearly, or weekday (Mon–Sun) repeat schedules. Android uses exact alarms with reboot recovery and optional OS calendar sync; Windows runs a native Win32 C++ system tray companion with single-instance locking and optional autostart.
-- **Encrypted cross-device backups:** Export and import password-protected `.subvault` files (`AES-256-GCM` + `Argon2id`) to move data between PC and phone without cloud storage.
+- **Encrypted cross-device backups:** Export and import password-protected `.subvault` files (`AES-256-GCM` + `Argon2id`) to move entries, payment history, custom categories, and app settings between PC and phone without cloud storage.
 - **Private tester updates and admin dashboard:** Private test builds check a self-hosted release endpoint, verify downloaded packages against SHA-256 checksums before handing them to the Android installer, and include an in-app form for bug reports and service requests managed through a private web dashboard.
 
 ## Architecture and security
 
 - **Layered Flutter codebase:** Clean separation between UI, Riverpod controllers, domain logic, and Drift persistence so Android and Windows share business rules and tests.
-- **Encrypted local storage:** `SQLite3MultipleCiphers` (SQLCipher mode, AES-256) with keys wrapped in Android Keystore and Windows DPAPI. Eight forward-tested schema versions (`v1` to `v8`) handle upgrades without data loss.
-- **App lock and privacy controls:** Optional 6-digit PIN hashed with salted `Argon2id`, OS biometric unlock, configurable inactivity timeout with clock-rollback protection, Android `FLAG_SECURE`, masked notification text, and fail-closed startup.
+- **Encrypted local storage:** `SQLite3MultipleCiphers` (SQLCipher mode, AES-256) with keys wrapped in Android Keystore and Windows DPAPI. Nine forward-tested schema versions (`v1` to `v9`) handle upgrades without data loss.
+- **App lock and privacy controls:** Optional 6-digit PIN hashed with salted `Argon2id`, OS biometric unlock, configurable inactivity timeout with clock-rollback protection, PIN lockout hardened with a monotonic clock on Android, Android `FLAG_SECURE`, masked notification text, and fail-closed startup.
 - **Platform performance and hardening:** Native Kotlin 60/120 Hz display refresh rate setup (`Surface.setFrameRate` plus resolution-matched display mode), `arm64-v8a` ABI trimming (~61 MB reduced to ~23 MB), Android `hasFragileUserData` uninstall prompt, R8 code obfuscation on Android, and ASLR, DEP, CFG, and CET on Windows.
-- **Automated verification:** Covered by **434 automated tests** spanning unit rules, cryptography, UI widgets, and SQLite schema migrations, alongside a zero-warning static analysis baseline.
+- **Automated verification:** Covered by **587 Flutter tests** (unit rules, cryptography, UI widgets, and SQLite schema migrations), **6 Kotlin unit tests**, **29 Worker security tests**, and **8 catalog validator tests**, alongside a zero-warning static analysis baseline.
 
 ## Stack and tools
 
@@ -64,11 +64,11 @@ Every preview below uses fictional sample items with generic monograms and an em
 | Android native | Kotlin (`Surface.setFrameRate`, `FLAG_SECURE`, `MediaStore`, `FileProvider`, Exact Alarms, `BootReceiver`) |
 | Windows native | Win32 C++ (system tray, single-instance lock, startup registration) |
 | Private release pipeline | Cloudflare Workers, Cloudflare R2, Cloudflare D1, PowerShell build automation |
-| Quality & testing | Flutter test (434 unit, widget, crypto, and migration tests), `flutter analyze` |
+| Quality & testing | Flutter test (587 unit, widget, crypto, and migration tests), JUnit (6), Node.js test runner (29), Python unittest (8), `flutter analyze` |
 
 ## Privacy
 
-Roknik stores financial entries locally and never requires an account. Full details on local storage, exchange rate requests, and optional tester update checks are in [PRIVACY.md](PRIVACY.md).
+Roknik stores financial entries locally and never requires an account. Full details on local storage, exchange rate requests, tester update checks, and data deletion are in [PRIVACY.md](PRIVACY.md).
 
 ## License
 
