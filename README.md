@@ -51,7 +51,7 @@ Every preview below uses fictional sample items with generic monograms and an em
 - **Encrypted local storage:** `SQLite3MultipleCiphers` (SQLCipher mode, AES-256) with keys wrapped in Android Keystore and Windows DPAPI. Nine forward-tested schema versions (`v1` to `v9`) handle upgrades without data loss.
 - **App lock and privacy controls:** Optional 6-digit PIN hashed with salted `Argon2id`, OS biometric unlock, configurable inactivity timeout with clock-rollback protection, PIN lockout hardened with a monotonic clock on Android, Android `FLAG_SECURE`, masked notification text, and fail-closed startup.
 - **Platform performance and hardening:** Native Kotlin 60/120 Hz display refresh rate setup (`Surface.setFrameRate` plus resolution-matched display mode), `arm64-v8a` ABI trimming (~61 MB reduced to ~23 MB), Android `hasFragileUserData` uninstall prompt, R8 code obfuscation on Android, and ASLR, DEP, CFG, and CET on Windows.
-- **Automated verification:** Covered by **587 Flutter tests** (unit rules, cryptography, UI widgets, and SQLite schema migrations), **6 Kotlin unit tests**, **29 Worker security tests**, and **8 catalog validator tests**, alongside a zero-warning static analysis baseline.
+- **Automated verification:** Covered by **593 Flutter tests** (unit rules, cryptography, UI widgets, and SQLite schema migrations), **6 Kotlin unit tests**, **29 Worker security tests**, and **8 catalog validator tests**, alongside a zero-warning static analysis baseline.
 
 ## Stack and tools
 
@@ -64,7 +64,7 @@ Every preview below uses fictional sample items with generic monograms and an em
 | Android native | Kotlin (`Surface.setFrameRate`, `FLAG_SECURE`, `MediaStore`, `FileProvider`, Exact Alarms, `BootReceiver`) |
 | Windows native | Win32 C++ (system tray, single-instance lock, startup registration) |
 | Private release pipeline | Cloudflare Workers, Cloudflare R2, Cloudflare D1, PowerShell build automation |
-| Quality & testing | Flutter test (587 unit, widget, crypto, and migration tests), JUnit (6), Node.js test runner (29), Python unittest (8), `flutter analyze` |
+| Quality & testing | Flutter test (593 unit, widget, crypto, and migration tests), JUnit (6), Node.js test runner (29), Python unittest (8), `flutter analyze` |
 
 ## Privacy
 
